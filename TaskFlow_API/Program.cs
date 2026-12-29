@@ -1,4 +1,7 @@
 
+using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Mvc;
+
 namespace TaskFlow_API
 {
     public class Program
@@ -16,6 +19,16 @@ namespace TaskFlow_API
             {
                 app.MapOpenApi();
             }
+
+            app.MapGet("/health", () =>
+            {
+                return Results.Ok(new
+                {
+                    status = 200,
+                    message = "Request Recieved",
+                    time = DateTime.Now
+                });
+            });
 
             app.UseAuthorization();
 
